@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الحماية — Kami System</title>
+<style>
+:root{
+  --bg:#08060f;--bg-2:#0b0817;--panel:rgba(255,255,255,.035);--panel-2:rgba(255,255,255,.055);
+  --stroke:rgba(168,85,247,.20);--stroke-2:rgba(34,211,238,.18);
+  --neon:#a855f7;--neon-2:#22d3ee;--neon-3:#6366f1;--text:#eeebfa;--muted:#a09ac0;--ok:#34d399;--bad:#fb7185;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:
+  radial-gradient(900px 500px at 80% -10%,rgba(168,85,247,.16),transparent 60%),
+  radial-gradient(700px 420px at 10% 0%,rgba(34,211,238,.10),transparent 60%),
+  var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:0 0 104px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:9;background:rgba(8,6,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--stroke)}
+.hrow{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:12px 16px}
+.back{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--stroke);background:var(--panel);font-size:17px}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font-size:15px;letter-spacing:.2px}
+.brand span{font-size:11px;color:var(--muted)}
+.score{margin-inline-start:auto;text-align:center}
+.score b{display:block;font-size:19px;line-height:1;color:var(--neon)}
+.score span{font-size:10px;color:var(--muted)}
+.bar{height:4px;max-width:728px;margin:0 auto 12px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--neon-3),var(--neon),var(--neon-2));transition:width .25s}
+h2{font-size:13px;color:var(--muted);font-weight:700;margin:22px 4px 10px;letter-spacing:.4px}
+.card{background:var(--panel);border:1px solid var(--stroke);border-radius:18px;overflow:hidden;backdrop-filter:blur(8px)}
+.row{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.row:last-child{border-bottom:0}
+.ico{width:36px;height:36px;border-radius:11px;background:var(--panel-2);border:1px solid var(--stroke);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:14px}
+.meta small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5}
+.sw{position:relative;width:50px;height:29px;flex:0 0 auto}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);transition:.2s}
+.sw i:after{content:"";position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#8d86ad;transition:.2s}
+.sw input:checked+i{background:linear-gradient(90deg,var(--neon-3),var(--neon));border-color:transparent;box-shadow:0 0 18px rgba(168,85,247,.45)}
+.sw input:checked+i:after{right:24px;background:#0b0817}
+.num,.txt{flex:0 0 auto;width:118px;background:rgba(0,0,0,.35);border:1px solid var(--stroke);color:var(--text);border-radius:11px;padding:10px;font-size:13px;text-align:center}
+.txt{width:150px;text-align:right}
+.add{display:flex;gap:8px;padding:12px}
+.add input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--stroke);color:var(--text);border-radius:12px;padding:12px;font-size:14px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;background:linear-gradient(160deg,var(--neon),var(--neon-3));color:#0b0817;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 14px}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(168,85,247,.12);border:1px solid var(--stroke);color:#e3d9ff;border-radius:99px;padding:7px 12px;font-size:12.5px}
+.chip button{background:none;border:0;color:var(--bad);font-size:15px;cursor:pointer;padding:0;line-height:1}
+.dock{position:fixed;inset-inline:0;bottom:0;padding:12px 16px 16px;background:linear-gradient(0deg,#08060f 60%,rgba(8,6,15,.5));border-top:1px solid var(--stroke)}
+.dock .btn{display:block;width:100%;max-width:728px;margin:0 auto;padding:15px}
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;background:rgba(3,2,8,.7)}
+.sheet.on{display:flex}
+.inner{width:100%;max-height:84vh;overflow:auto;background:var(--bg-2);border:1px solid var(--stroke);border-radius:22px 22px 0 0;padding:16px}
+.shead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.shead b{flex:1;font-size:14px}
+.cmd{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);border:1px solid var(--stroke);border-radius:12px;padding:10px;margin-bottom:8px}
+.cmd code{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#d9c8ff;direction:ltr;text-align:left;word-break:break-all}
+.cmd button{background:rgba(168,85,247,.14);border:1px solid var(--stroke);color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px;cursor:pointer}
+.cmd button.ok{background:var(--ok);color:#04120c;border-color:transparent}
+.foot{color:#6d6690;font-size:11px;text-align:center;margin:18px 0 0;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="back" href="/kami/" title="رجوع لموقع كامي">↩</a>
+    <div class="brand"><b>لوحة الحماية</b><span>Kami System · إعدادات جاهزة</span></div>
+    <div class="score"><b id="pct">100%</b><span>درجة الحماية</span></div>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
+</header>
+
+<div class="wrap">
+  <h2>الحمايات</h2>
+  <div class="card" id="feats"></div>
+
+  <h2>الإعدادات</h2>
+  <div class="card">
+    <div class="row"><div class="ico">⏱️</div><div class="meta"><b>مدة التايم أوت</b><small>بالدقايق — الافتراضي 10</small></div><input class="num" id="timeout" type="number" min="1" max="10080" value="10"></div>
+    <div class="row"><div class="ico">📋</div><div class="meta"><b>روم اللوج</b><small>منشن الروم أو اكتب اسمه</small></div><input class="txt" id="log" placeholder="#لوج" autocomplete="off"></div>
+    <div class="row"><div class="ico">🎖️</div><div class="meta"><b>رول الاستثناء</b><small>الرول اللي مش بيتطبق عليه العقاب</small></div><input class="txt" id="exempt" placeholder="@Staff" autocomplete="off"></div>
+    <div class="row"><div class="ico">👶</div><div class="meta"><b>عمر الحساب المسموح</b><small>أقل من كام يوم يتطرد (anti-raid)</small></div><input class="num" id="age" type="number" min="0" max="365" value="7"></div>
+  </div>
+
+  <h2>الكلمات الممنوعة</h2>
+  <div class="card">
+    <div class="add"><input id="word" placeholder="اكتب كلمة أو عبارة…" autocomplete="off"><button class="btn" id="addw">إضافة</button></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <p class="foot">كل تغيير هنا يولّد أوامر <b>/protection</b> جاهزة للنسخ — الصفحة مش متصلة بالسيرفر، بتنفّذ الأوامر في ديسكورد.</p>
+</div>
+
+<div class="dock"><button class="btn" id="gen">توليد الأوامر (0)</button></div>
+
+<div class="sheet" id="sheet">
+  <div class="inner">
+    <div class="shead">
+      <b>الأوامر الجاهزة</b>
+      <button class="btn" id="copyall" style="padding:9px 12px;font-size:12.5px">نسخ الكل</button>
+      <button class="btn" id="close" style="background:rgba(255,255,255,.08);color:var(--text);padding:9px 12px;font-size:12.5px">إغلاق</button>
+    </div>
+    <div id="cmds"></div>
+  </div>
+</div>
+
+<script>
+var FEATS=[
+ {k:'words',n:'فلتر السباب',d:'عربي وإنجليزي حتى لو متخفية',i:'🤬',on:true},
+ {k:'spam',n:'فلتر السبام',d:'رسائل سريعة أو متكررة',i:'🌀',on:true},
+ {k:'link',n:'منع الروابط',d:'حذف أي رابط من غير الإدارة',i:'🔗',on:true},
+ {k:'invite',n:'منع الدعوات',d:'دعوات سيرفرات ديسكورد',i:'📨',on:true},
+ {k:'raid',n:'الحماية من الريدات',d:'طرد الحسابات الجديدة وقت الهجوم',i:'🚨',on:true},
+ {k:'mention',n:'منع المنشن الزيادة',d:'منشن كتير في رسالة واحدة',i:'📣',on:true},
+ {k:'caps',n:'منع الكابس',d:'حروف كبيرة زيادة',i:'🔠',on:true},
+ {k:'lines',n:'الأسطر النصية',d:'رسالة طويلة بأسطر كتير',i:'📄',on:true}
+];
+var S={};
+try{S=JSON.parse(localStorage.getItem('kamiProtV2')||'{}')||{}}catch(e){S={}}
+FEATS.forEach(function(f){if(S[f.k]===undefined)S[f.k]=f.on});
+if(!S.words2)S.words2=[];
+if(!S.timeout)S.timeout=10;
+if(S.age===undefined)S.age=7;
+if(!S.log)S.log='';
+if(!S.exempt)S.exempt='';
+
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var box=$('#feats');
+box.innerHTML=FEATS.map(function(f){
+  return '<div class="row"><div class="ico">'+f.i+'</div><div class="meta"><b>'+f.n+'</b><small>'+f.d+'</small></div>'+
+   '<label class="sw"><input type="checkbox" data-k="'+f.k+'"'+(S[f.k]?' checked':'')+'><i></i></label></div>';
+}).join('');
+box.querySelectorAll('input[data-k]').forEach(function(inp){inp.onchange=function(){S[inp.dataset.k]=inp.checked;save()}});
+$('#timeout').value=S.timeout;$('#age').value=S.age;$('#log').value=S.log;$('#exempt').value=S.exempt;
+$('#timeout').oninput=function(e){S.timeout=+e.target.value||10;save()};
+$('#age').oninput=function(e){S.age=+e.target.value||0;save()};
+$('#log').oninput=function(e){S.log=e.target.value.trim();save()};
+$('#exempt').oninput=function(e){S.exempt=e.target.value.trim();save()};
+
+function save(){try{localStorage.setItem('kamiProtV2',JSON.stringify(S))}catch(e){}render()}
+function cmds(){
+  var out=[];
+  FEATS.forEach(function(f){out.push('/protection toggle feature:'+f.k+' state:'+(S[f.k]?'on':'off'))});
+  out.push('/protection set key:timeout value:'+S.timeout);
+  if(S.log)out.push('/protection set key:log value:'+S.log);
+  if(S.exempt)out.push('/protection set key:exempt value:'+S.exempt);
+  out.push('/protection set key:age value:'+S.age);
+  S.words2.forEach(function(w){out.push('/protection words action:add word:'+w)});
+  return out;
+}
+function render(){
+  var on=FEATS.filter(function(f){return S[f.k]}).length;
+  var pct=Math.round(on/FEATS.length*100);
+  $('#pct').textContent=pct+'%';$('#pbar').style.width=pct+'%';
+  $('#gen').textContent='توليد الأوامر ('+cmds().length+')';
+  $('#chips').innerHTML=S.words2.length?S.words2.map(function(x,n){
+    return '<span class="chip">'+esc(x)+'<button data-n="'+n+'">×</button></span>'}).join('')
+    :'<span style="color:#6d6690;font-size:12px;padding:2px 4px">مفيش كلمات مضافة — الكلمات الافتراضية شغالة في البوت</span>';
+  document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){S.words2.splice(+b.dataset.n,1);save()}});
+}
+$('#addw').onclick=function(){
+  var v=$('#word').value.trim();if(!v)return;
+  if(S.words2.indexOf(v)<0)S.words2.push(v);
+  $('#word').value='';save();
+};
+$('#word').onkeydown=function(e){if(e.key==='Enter')$('#addw').click()};
+$('#gen').onclick=function(){
+  var list=cmds();
+  $('#cmds').innerHTML=list.map(function(c){
+    return '<div class="cmd"><code>'+esc(c)+'</code><button data-c="'+esc(c)+'">نسخ</button></div>'}).join('');
+  document.querySelectorAll('#cmds button').forEach(function(b){b.onclick=async function(){
+    try{await navigator.clipboard.writeText(b.dataset.c)}catch(e){}
+    b.textContent='✓';b.classList.add('ok');
+    setTimeout(function(){b.textContent='نسخ';b.classList.remove('ok')},1200);
+  }});
+  $('#sheet').classList.add('on');
+};
+$('#close').onclick=function(){$('#sheet').classList.remove('on')};
+$('#copyall').onclick=async function(){
+  try{await navigator.clipboard.writeText(cmds().join('\n'))}catch(e){}
+  $('#copyall').textContent='✓ اتنسخ';
+  setTimeout(function(){$('#copyall').textContent='نسخ الكل'},1400);
+};
+render();
+</script>
+</body>
+</html>
