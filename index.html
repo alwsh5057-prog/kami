@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAMI HUB — لوحة الحماية</title>
+<style>
+:root{--bg:#080b09;--card:#0f1512;--card2:#131b16;--line:#1e2a23;--txt:#e8f5ee;--dim:#8ba79a;--g:#22c55e;--g2:#16a34a;--red:#ef4444}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:0 0 96px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b120e 70%,rgba(11,18,14,.85));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:720px;margin:0 auto}
+.shield{width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,var(--g),#065f46);display:grid;place-items:center;font-size:22px;box-shadow:0 0 24px rgba(34,197,94,.35)}
+.h1{font-size:17px;font-weight:800;letter-spacing:.2px}
+.h2{font-size:12px;color:var(--dim);margin-top:2px}
+.score{margin-inline-start:auto;text-align:center}
+.score b{font-size:20px;color:var(--g);display:block;line-height:1}
+.score span{font-size:10px;color:var(--dim)}
+.bar{height:4px;background:#12211a;border-radius:99px;overflow:hidden;margin:0 16px 10px;max-width:688px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g));width:100%;transition:width .25s}
+h3{font-size:13px;color:var(--dim);font-weight:700;margin:22px 4px 10px;letter-spacing:.3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:14px;font-weight:700}
+.meta small{color:var(--dim);font-size:11.5px;display:block;margin-top:2px;line-height:1.45}
+.sw{position:relative;width:50px;height:29px;flex:0 0 auto}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;background:#1d2b23;border-radius:99px;transition:.2s;border:1px solid #24352b}
+.sw i:after{content:"";position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#7d9489;transition:.2s}
+.sw input:checked+i{background:linear-gradient(90deg,var(--g2),var(--g));border-color:var(--g)}
+.sw input:checked+i:after{right:24px;background:#04150c}
+.num{width:76px;flex:0 0 auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 8px;text-align:center;font-size:14px;font-weight:700}
+.add{display:flex;gap:8px;padding:12px}
+.add input{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font-size:14px}
+.btn{background:linear-gradient(160deg,var(--g),var(--g2));color:#04150c;border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 14px}
+.chip{background:#14201a;border:1px solid #223529;color:#cfe9db;border-radius:99px;padding:7px 12px;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.chip button{background:none;border:0;color:var(--red);font-size:15px;cursor:pointer;padding:0;line-height:1}
+.dock{position:fixed;inset-inline:0;bottom:0;padding:12px 16px 16px;background:linear-gradient(0deg,#080b09 60%,rgba(8,11,9,.6));border-top:1px solid var(--line)}
+.dock .btn{width:100%;max-width:688px;margin:0 auto;display:block;padding:15px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .inner{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-height:82vh;overflow:auto;padding:16px}
+.cmd{background:#0a1310;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.cmd code{flex:1;font-size:11.5px;color:#b8f5d0;word-break:break-all;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:left}
+.cmd button{background:#16241d;border:1px solid #24352b;color:var(--txt);border-radius:9px;padding:8px 10px;font-size:12px}
+.cmd button.ok{background:var(--g2);color:#04150c;border-color:var(--g)}
+.foot{color:#5f7568;font-size:11px;text-align:center;margin:18px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="shield">🛡️</div>
+    <div>
+      <div class="h1" id="gname">KAMI HUB</div>
+      <div class="h2">لوحة الحماية — إعدادات جاهزة</div>
+    </div>
+    <div class="score"><b id="pct">100%</b><span>درجة الحماية</span></div>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
+</header>
+
+<div class="wrap">
+  <h3>الحمايات</h3>
+  <div class="card" id="feats"></div>
+
+  <h3>الإعدادات</h3>
+  <div class="card">
+    <div class="row"><div class="ico">⏱️</div><div class="meta"><b>مدة التايم أوت</b><small>بالدقايق — الافتراضي 10</small></div><input class="num" id="timeout" type="number" min="1" max="10080" value="10"></div>
+    <div class="row"><div class="ico">👶</div><div class="meta"><b>الحسابات الجديدة</b><small>أقل من كام يوم يتطرد (anti-raid)</small></div><input class="num" id="age" type="number" min="0" max="365" value="7"></div>
+  </div>
+
+  <h3>إضافة الكلمات الممنوعة</h3>
+  <div class="card">
+    <div class="add">
+      <input id="word" placeholder="اكتب كلمة أو عبارة…" autocomplete="off">
+      <button class="btn" id="addw">إضافة</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <p class="foot">كل تغيير هنا يولّد أوامر <b>/protection</b> جاهزة للنسخ — الصفحة لا تتصل بالسيرفر.</p>
+</div>
+
+<div class="dock"><button class="btn" id="gen">توليد الأوامر (0)</button></div>
+
+<div class="sheet" id="sheet">
+  <div class="inner">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <b style="flex:1">الأوامر الجاهزة</b>
+      <button class="btn" id="copyall" style="padding:9px 12px;font-size:12.5px">نسخ الكل</button>
+      <button class="btn" id="close" style="background:#1d2b23;color:#cfe9db;padding:9px 12px;font-size:12.5px">إغلاق</button>
+    </div>
+    <div id="cmds"></div>
+  </div>
+</div>
+
+<script>
+const FEATS=[
+ {k:'link',  n:'منع الروابط',            d:'حذف أي رابط من غير الإدارة', i:'🔗', on:true},
+ {k:'invite',n:'منع الدعوات',            d:'دعوات سيرفرات ديسكورد',       i:'📨', on:true},
+ {k:'raid',  n:'الحماية من الريدات',      d:'طرد الحسابات الجديدة وقت الهجوم', i:'🚨', on:true},
+ {k:'words', n:'فلتر السباب',            d:'عربي وإنجليزي حتى لو متخفية',  i:'🤬', on:true},
+ {k:'spam',  n:'فلتر السبام',            d:'رسائل سريعة أو متكررة',        i:'🌀', on:true},
+ {k:'mention',n:'منشن',                  d:'منشن زيادة في رسالة واحدة',    i:'📣', on:true},
+ {k:'caps',  n:'الكابس',                 d:'حروف كبيرة زيادة',            i:'🔠', on:true},
+ {k:'lines', n:'الأسطر النصية',          d:'رسالة طويلة بأسطر كتير',       i:'📄', on:true}
+];
+const S=JSON.parse(localStorage.getItem('kamiProt')||'null')||{};
+FEATS.forEach(f=>{ if(S[f.k]===undefined) S[f.k]=f.on; });
+if(!S.words2) S.words2=[];
+S.timeout=S.timeout||10; S.age=S.age===undefined?7:S.age;
+
+const $=s=>document.querySelector(s);
+const box=$('#feats');
+box.innerHTML=FEATS.map(f=>`
+ <div class="row">
+   <div class="ico">${f.i}</div>
+   <div class="meta"><b>${f.n}</b><small>${f.d}</small></div>
+   <label class="sw"><input type="checkbox" data-k="${f.k}" ${S[f.k]?'checked':''}><i></i></label>
+ </div>`).join('');
+box.querySelectorAll('input[data-k]').forEach(inp=>{
+  inp.onchange=()=>{S[inp.dataset.k]=inp.checked;save();};
+});
+$('#timeout').value=S.timeout; $('#age').value=S.age;
+$('#timeout').oninput=e=>{S.timeout=+e.target.value||10;save();};
+$('#age').oninput=e=>{S.age=+e.target.value||0;save();};
+
+function save(){localStorage.setItem('kamiProt',JSON.stringify(S));render();}
+function render(){
+  const on=FEATS.filter(f=>S[f.k]).length;
+  const pct=Math.round(on/FEATS.length*100);
+  $('#pct').textContent=pct+'%'; $('#pbar').style.width=pct+'%';
+  const w=S.words2.length; $('#gen').textContent='توليد الأوامر ('+cmds().length+')';
+  $('#chips').innerHTML = w? S.words2.map((x,n)=>`<span class="chip">${x}<button data-n="${n}">×</button></span>`).join('')
+      : '<span style="color:#5f7568;font-size:12px;padding:2px 4px">مفيش كلمات مضافة — الكلمات الافتراضية شغالة في البوت</span>';
+  document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{S.words2.splice(+b.dataset.n,1);save();});
+}
+$('#addw').onclick=()=>{
+  const v=$('#word').value.trim(); if(!v) return;
+  if(!S.words2.includes(v)) S.words2.push(v);
+  $('#word').value=''; save();
+};
+$('#word').onkeydown=e=>{ if(e.key==='Enter') $('#addw').click(); };
+
+function cmds(){
+  const out=[];
+  FEATS.forEach(f=>out.push(`/protection toggle feature:${f.k} state:${S[f.k]?'on':'off'}`));
+  out.push(`/protection set key:timeout value:${S.timeout}`);
+  out.push(`/protection set key:age value:${S.age}`);
+  S.words2.forEach(w=>out.push(`/protection words add word:${w}`));
+  return out;
+}
+$('#gen').onclick=()=>{
+  const list=cmds();
+  $('#cmds').innerHTML=list.map(c=>`<div class="cmd"><code>${c.replace(/</g,'&lt;')}</code><button data-c="${c.replace(/"/g,'&quot;')}">نسخ</button></div>`).join('');
+  document.querySelectorAll('#cmds button').forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.c);}catch(e){}
+    b.textContent='✓'; b.classList.add('ok'); setTimeout(()=>{b.textContent='نسخ';b.classList.remove('ok')},1200);
+  });
+  $('#sheet').classList.add('on');
+};
+$('#close').onclick=()=>$('#sheet').classList.remove('on');
+$('#copyall').onclick=async()=>{
+  try{await navigator.clipboard.writeText(cmds().join('\n'));}catch(e){}
+  $('#copyall').textContent='✓ اتنسخ'; setTimeout(()=>$('#copyall').textContent='نسخ الكل',1400);
+};
+render();
+</script>
+</body>
+</html>
